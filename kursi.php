@@ -44,7 +44,7 @@ require __DIR__ . '/atas.php';
 ?>
 <a class="kembali" href="film.php?bioskop=<?= (int) $jadwal['bioskop_id'] ?>&amp;film=<?= (int) $jadwal['film_id'] ?>">&larr; Ganti jam</a>
 <h1>Pilih kursi</h1>
-<p><?= aman($jadwal['judul']) ?>, <?= aman($jadwal['bioskop']) ?>, studio <?= (int) $jadwal['studio'] ?>, jam <?= aman(substr($jadwal['jam'], 0, 5)) ?></p>
+<p><?= aman($jadwal['judul']) ?>, <?= aman($jadwal['bioskop']) ?>, <?= aman($jadwal['studio']) ?>, jam <?= aman(substr($jadwal['jam'], 0, 5)) ?></p>
 <?php if ($pesan !== ''): ?><p class="salah" role="alert"><?= aman($pesan) ?></p><?php endif; ?>
 
 <form method="post" action="kursi.php?jadwal=<?= (int) $jadwal['id'] ?>" id="form-kursi"

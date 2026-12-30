@@ -34,7 +34,7 @@ require __DIR__ . '/atas.php';
         <img src="poster/<?= aman($t['poster']) ?>" alt="">
         <div class="tiket-isi">
             <h2><?= aman($t['judul']) ?></h2>
-            <p><?= aman($t['bioskop']) ?>, studio <?= (int) $t['studio'] ?></p>
+            <p><?= aman($t['bioskop']) ?>, <?= aman($t['studio']) ?></p>
             <p><?= tanggal_indo($t['tanggal']) ?>, jam <?= aman(substr($t['jam'], 0, 5)) ?></p>
             <p>Atas nama <?= aman($t['nama']) ?></p>
         </div>

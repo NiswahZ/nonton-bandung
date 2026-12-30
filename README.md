@@ -2,7 +2,7 @@
 
 Website pemesanan tiket bioskop untuk Tugas Besar Komputasi Awan.
 Dibuat dengan PHP dan MySQL, dijalankan di 2 webserver di belakang load balancer.
-Film, jadwal, dan pembayaran hanya contoh.
+Bukan situs resmi bioskop. Jadwal dan pembayaran hanya contoh.
 
 Alur: pilih bioskop, pilih film dan jam, pilih kursi, isi data pemesan, bayar (simulasi), Tiket Saya.
 
@@ -10,10 +10,9 @@ Alur: pilih bioskop, pilih film dan jam, pilih kursi, isi data pemesan, bayar (s
 
 1. Buka manager-osx, nyalakan MySQL Database dan Apache Web Server.
 2. Taruh folder `nonton-bandung` di `/Applications/XAMPP/xamppfiles/htdocs`.
-3. Buka http://localhost/phpmyadmin, tab Import, pilih `database/nonton_bandung.sql`.
+3. Buka http://localhost/phpmyadmin, buat database kosong `nonton_bandung`, klik namanya,
+   lalu tab Import dan pilih `database/nonton_bandung.sql`.
 4. Buka http://localhost/nonton-bandung/
-
-Import ulang akan mengembalikan semua data (termasuk tiket dan admin) seperti awal.
 
 ## Memasang di AWS
 
@@ -21,7 +20,7 @@ Butuh PHP 8 ke atas dengan ekstensi `pdo_mysql`.
 
 Di instance database:
 
-1. Import `database/nonton_bandung.sql` (database dibuat otomatis).
+1. Buat database kosong `nonton_bandung`, lalu import `database/nonton_bandung.sql` ke dalamnya.
 2. Buat akun database khusus untuk web, jangan pakai root.
 3. Buka port 3306 hanya untuk kedua webserver, jangan untuk internet.
 

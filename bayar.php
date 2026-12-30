@@ -31,11 +31,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $db->beginTransaction();
         try {
             $q = $db->prepare(
-                'INSERT INTO pesanan (kode, username, jadwal_id, tanggal, nama, email, telepon, total, status, dibuat)
-                 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)'
+                'INSERT INTO pesanan (kode, jadwal_id, tanggal, nama, email, telepon, total, status, dibuat)
+                 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)'
             );
             $q->execute([
-                $kode, 'tamu', $jadwal['id'], $pilihan['tanggal'],
+                $kode, $jadwal['id'], $pilihan['tanggal'],
                 $isi['nama'], $isi['email'], $isi['telepon'], $total, 'Lunas', date('Y-m-d H:i:s'),
             ]);
             $id = $db->lastInsertId();
@@ -92,7 +92,7 @@ require __DIR__ . '/atas.php';
             <dt>Bioskop</dt><dd><?= aman($jadwal['bioskop']) ?></dd>
             <dt>Tanggal</dt><dd><?= tanggal_indo($pilihan['tanggal']) ?></dd>
             <dt>Jam</dt><dd><?= aman(substr($jadwal['jam'], 0, 5)) ?></dd>
-            <dt>Studio</dt><dd><?= (int) $jadwal['studio'] ?></dd>
+            <dt>Studio</dt><dd><?= aman(str_replace('Studio ', '', $jadwal['studio'])) ?></dd>
             <dt>Kursi</dt><dd><?= aman(implode(', ', $pilihan['kursi'])) ?></dd>
             <dt>Harga</dt><dd><?= count($pilihan['kursi']) ?> x <?= rupiah($jadwal['harga']) ?></dd>
             <dt class="total">Total</dt><dd class="total"><?= rupiah($total) ?></dd>

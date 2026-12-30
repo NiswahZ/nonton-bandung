@@ -34,7 +34,7 @@ require __DIR__ . '/atas.php';
             <?php foreach ($jadwal as $j): ?>
                 <a href="kursi.php?jadwal=<?= (int) $j['id'] ?>">
                     <strong><?= aman(substr($j['jam'], 0, 5)) ?></strong>
-                    <span>Studio <?= (int) $j['studio'] ?></span>
+                    <span><?= aman($j['studio']) ?></span>
                     <span><?= rupiah($j['harga']) ?></span>
                 </a>
             <?php endforeach; ?>
